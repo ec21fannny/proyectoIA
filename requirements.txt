@@ -1,3 +1,5 @@
 flask>=3.1
 anthropic>=2.8
+pydantic>=2.0
+python-dotenv>=1.0
 pytest>=9.0

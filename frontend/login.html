@@ -3,54 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ClariCopilot: organiza las instrucciones de tus actividades académicas.">
     <title>ClariCopilot | Iniciar sesión</title>
-    <link rel="icon" href="data:,">
+    <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/static/css/styles.css">
     <script src="/static/js/login.js" defer></script>
 </head>
 
 <body class="auth-page">
-    <main class="auth-card">
-        <a href="/login" class="brand brand-dark">
-            <span class="brand-icon">C</span>
-            <span>ClariCopilot</span>
-        </a>
-        <p class="subtitle">Te ayuda a entender qué tienes que hacer.</p>
+    <main class="auth-layout">
 
-        <div class="auth-tabs" role="tablist">
-            <button id="loginTab" class="auth-tab active" role="tab"
-                    aria-selected="true" type="button">Iniciar sesión</button>
-            <button id="registerTab" class="auth-tab" role="tab"
-                    aria-selected="false" type="button">Crear cuenta</button>
-        </div>
+        <section class="auth-intro" aria-labelledby="introTitle">
+            <a href="/login" class="brand">
+                <span class="brand-icon" aria-hidden="true">C</span>
+                <span class="brand-name">ClariCopilot</span>
+            </a>
 
-        <form id="authForm" novalidate>
-            <div id="nameField" class="field" hidden>
-                <label for="nombre">Nombre</label>
-                <input id="nombre" name="nombre" type="text" autocomplete="name">
+            <h1 id="introTitle">Las instrucciones de tu profesor, convertidas en un plan.</h1>
+
+            <ol class="intro-steps">
+                <li>
+                    <strong>Pega las instrucciones</strong>
+                    <span>Tal como te las dieron, en Classroom, Teams o en clase.</span>
+                </li>
+                <li>
+                    <strong>Revisa lo que se pide</strong>
+                    <span>Objetivo, requisitos y dudas que conviene confirmar.</span>
+                </li>
+                <li>
+                    <strong>Avanza tarea por tarea</strong>
+                    <span>Marca lo que terminas; tu progreso queda guardado.</span>
+                </li>
+            </ol>
+
+            <p class="auth-institution">
+                Instituto Tecnológico de Tijuana<br>
+                Ingeniería en Sistemas Computacionales
+            </p>
+        </section>
+
+        <section class="auth-card" aria-labelledby="formTitle">
+            <h2 id="formTitle" class="visually-hidden">Acceso</h2>
+
+            <div class="auth-tabs" role="tablist" aria-label="Tipo de acceso">
+                <button id="loginTab" class="auth-tab active" role="tab"
+                        aria-selected="true" aria-controls="authForm" type="button">Iniciar sesión</button>
+                <button id="registerTab" class="auth-tab" role="tab"
+                        aria-selected="false" aria-controls="authForm" type="button">Crear cuenta</button>
             </div>
 
-            <div class="field">
-                <label for="email">Correo electrónico</label>
-                <input id="email" name="email" type="email" autocomplete="email" required>
-            </div>
+            <form id="authForm" novalidate>
+                <div id="nameField" class="field" hidden>
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80">
+                </div>
 
-            <div class="field">
-                <label for="password">Contraseña</label>
-                <input id="password" name="password" type="password"
-                       autocomplete="current-password" required minlength="8">
-                <small id="passwordHint" class="help-text" hidden>Mínimo 8 caracteres.</small>
-            </div>
+                <div class="field">
+                    <label for="email">Correo electrónico</label>
+                    <input id="email" name="email" type="email" autocomplete="email"
+                           maxlength="254" required>
+                </div>
 
-            <p id="authError" class="form-error" role="alert" hidden></p>
+                <div class="field">
+                    <label for="password">Contraseña</label>
+                    <div class="password-wrap">
+                        <input id="password" name="password" type="password"
+                               autocomplete="current-password" required minlength="8" maxlength="128">
+                        <button id="togglePassword" class="password-toggle" type="button"
+                                aria-pressed="false">Mostrar</button>
+                    </div>
+                    <small id="passwordHint" class="help-text" hidden>
+                        Mínimo 8 caracteres, con letras y números.
+                    </small>
+                </div>
 
-            <button id="submitButton" class="button primary full" type="submit">
-                Entrar →
-            </button>
-        </form>
+                <p id="authError" class="form-error" role="alert" hidden></p>
 
-        <p class="footer">ClariCopilot · Proyecto académico de Ingeniería
-            en Sistemas Computacionales</p>
+                <button id="submitButton" class="button primary full" type="submit">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <p class="auth-switch" id="authSwitch">
+                ¿Primera vez aquí? <button type="button" class="link-button inline" id="switchLink">Crea una cuenta</button>
+            </p>
+        </section>
+
     </main>
 </body>
 </html>

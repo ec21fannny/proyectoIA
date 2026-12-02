@@ -1,0 +1,17 @@
+ClariCopilot - Proyecto Global
+Proyecto 1 | Clave SCC-1002
+Instituto Tecnológico de Tijuana - Ingeniería en Sistemas Computacionales
+
+Alumnos:
+Estephania Esqueda Cárdenas (22211557) - l22211557@tectijuana.edu.mx
+Kevin Uriarte Parra (22211668) - l22211668@tectijuana.edu.mx
+Yahir Antonio Velázquez Guevara (21212061) - l21212061@tectijuana.edu.mx
+
+Carpeta compartida con toda la información (Google Drive):
+PEGAR AQUÍ EL ENLACE DE LA CARPETA COMPARTIDA
+
+Repositorio con el código completo:
+https://github.com/ec21fannny/proyectoIA
+
+Entregables en el repositorio (documento, presentación, video y este archivo):
+https://github.com/ec21fannny/proyectoIA/tree/main/docs/entrega-final
