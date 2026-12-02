@@ -3,36 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ClariCopilot: organiza las instrucciones de tus actividades académicas.">
     <title>ClariCopilot | Asistente académico</title>
-    <link rel="icon" href="data:,">
+    <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/static/css/styles.css">
     <script src="/static/js/script.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#instructions">Saltar al formulario</a>
+
     <div class="app">
 
         <aside class="sidebar">
             <a href="/" class="brand">
-                <span class="brand-icon">C</span>
-                <span>ClariCopilot</span>
+                <span class="brand-icon" aria-hidden="true">C</span>
+                <span class="brand-text">
+                    <span class="brand-name">ClariCopilot</span>
+                    <span class="brand-tagline">Entiende qué tienes que hacer</span>
+                </span>
             </a>
 
-            <p class="tagline">
-                Te ayuda a entender qué tienes que hacer.
-            </p>
-
-            <nav class="navigation">
-                <a href="#inicio" class="nav-link active">
-                    ✦ Entender instrucciones
-                </a>
-                <a href="#resultado" class="nav-link">
-                    ☷ Mi plan de tareas
-                </a>
-                <a href="#historial" class="nav-link">
-                    ◷ Historial
-                </a>
+            <nav class="navigation" aria-label="Secciones">
+                <a href="#inicio" class="nav-link">Nueva actividad</a>
+                <a href="#resultado" class="nav-link">Plan de acción</a>
+                <a href="#historial" class="nav-link">Historial</a>
+                <a href="#acerca" class="nav-link">Acerca del proyecto</a>
             </nav>
+
+            <section class="overall" aria-labelledby="overallTitle">
+                <h2 id="overallTitle">Tu avance general</h2>
+                <div class="progress-track">
+                    <div id="overallBar" class="progress-bar"></div>
+                </div>
+                <p id="overallText">Sin tareas todavía</p>
+            </section>
 
             <div class="user-box">
                 <span class="user-avatar" id="userInitial" aria-hidden="true">?</span>
@@ -40,7 +45,10 @@
                     <strong id="userName">Cargando…</strong>
                     <span id="userEmail"></span>
                 </div>
-                <button id="logoutButton" class="logout" type="button">Salir</button>
+                <div class="user-actions">
+                    <button id="accountButton" class="link-button" type="button">Mi cuenta</button>
+                    <button id="logoutButton" class="link-button" type="button">Cerrar sesión</button>
+                </div>
             </div>
         </aside>
 
@@ -48,104 +56,83 @@
 
             <header class="page-header">
                 <div>
-                    <p class="eyebrow">ASISTENTE ACADÉMICO</p>
-                    <h1>Vamos a aclarar tu tarea.</h1>
+                    <h1 id="greeting">Vamos a aclarar tu tarea</h1>
                     <p class="subtitle">
-                        Comprende las instrucciones y organiza
-                        lo que necesitas hacer.
+                        Pega las instrucciones de tu profesor y obtén el objetivo,
+                        los requisitos, una lista de tareas y lo que conviene preguntar.
                     </p>
                 </div>
-
-                <div class="header-badges">
-                    <span id="engineBadge" class="version">Motor: …</span>
-                    <span class="version">Prototipo v0.2</span>
-                </div>
+                <p id="engineBadge" class="engine" data-engine="loading">Comprobando motor…</p>
             </header>
-
-            <section class="welcome-banner">
-                <div>
-                    <h2>Menos confusión. Más claridad.</h2>
-                    <p>
-                        Introduce las indicaciones de tu profesor
-                        y obtén una primera organización de tus tareas.
-                    </p>
-                </div>
-                <div class="welcome-icon" aria-hidden="true">✦</div>
-            </section>
 
             <div class="workspace">
 
-                <section class="card">
-                    <div class="card-heading">
-                        <div>
-                            <h2>1. Tus instrucciones</h2>
-                            <p>
-                                Escribe o pega el texto de tu actividad.
-                            </p>
-                        </div>
-                        <span class="label">ENTRADA</span>
-                    </div>
+                <section class="panel input-panel" aria-labelledby="inputTitle">
+                    <h2 id="inputTitle">Instrucciones de la actividad</h2>
 
-                    <label for="instructions">
+                    <label for="instructions" class="visually-hidden">
                         Instrucciones del profesor
                     </label>
-
                     <textarea
                         id="instructions"
                         maxlength="10000"
-                        placeholder="Pega aquí las instrucciones de tu tarea..."
+                        aria-describedby="charCount inputHelp"
+                        placeholder="Ejemplo: Elaborar un ensayo de 3 a 5 cuartillas sobre… Entregar el viernes 30 de octubre en PDF."
                     ></textarea>
+                    <div class="textarea-meta">
+                        <span id="inputHelp">Ctrl + Enter para organizar</span>
+                        <span id="charCount">0 / 10 000</span>
+                    </div>
 
                     <div class="button-group">
                         <button id="analyzeButton" class="button primary" type="button">
-                            Organizar instrucciones →
+                            Organizar instrucciones
                         </button>
-
                         <button id="exampleButton" class="button secondary" type="button">
-                            Probar ejemplo
+                            Usar un ejemplo
                         </button>
-
-                        <button id="clearButton" class="button secondary" type="button">
+                        <button id="clearButton" class="button ghost" type="button">
                             Limpiar
                         </button>
                     </div>
 
                     <p class="help-text">
-                        El análisis se realiza en el servidor: con inteligencia
-                        artificial cuando está configurada y, si no, con reglas
-                        de texto. Cada análisis se guarda en tu historial.
+                        Se analiza con inteligencia artificial cuando está configurada;
+                        si no, con reglas de texto. Cada análisis se guarda en tu historial.
                     </p>
                 </section>
 
-                <section class="card results-card" id="resultado">
-                    <div class="card-heading">
-                        <div>
-                            <h2>2. Tu plan de acción</h2>
-                            <p>
-                                Aquí aparecerá la información organizada.
-                            </p>
-                        </div>
-                        <span class="label">RESULTADO</span>
+                <section class="panel sheet" id="resultado" aria-labelledby="resultTitle" aria-live="polite">
+                    <div class="sheet-header">
+                        <h2 id="resultTitle">Plan de acción</h2>
+                        <button id="printButton" class="button ghost small" type="button" hidden>
+                            Imprimir plan
+                        </button>
                     </div>
 
                     <div id="emptyState" class="empty-state">
-                        <div class="empty-icon">☷</div>
-                        <strong>Todavía no hay resultados</strong>
+                        <p class="empty-title">Aquí aparecerá tu plan</p>
                         <p>
-                            Introduce una actividad y pulsa
-                            “Organizar instrucciones”.
+                            Pega las instrucciones a la izquierda y pulsa
+                            «Organizar instrucciones». Verás qué se pide, cómo
+                            avanzar paso a paso y qué dudas aclarar con tu profesor.
                         </p>
                     </div>
 
-                    <div id="results" hidden>
+                    <div id="loadingState" class="loading-state" hidden>
+                        <span class="spinner" aria-hidden="true"></span>
+                        <p id="loadingText">Analizando las instrucciones…</p>
+                    </div>
+
+                    <article id="results" hidden>
                         <p class="result-meta">
                             <span id="methodBadge" class="method-badge"></span>
                             <span id="resultDate"></span>
                         </p>
 
                         <section class="result-section">
-                            <h3>Objetivo identificado</h3>
-                            <div id="objective" class="result-box"></div>
+                            <h3>Objetivo</h3>
+                            <p id="objective" class="objective"></p>
                         </section>
 
                         <section class="result-section">
@@ -154,52 +141,124 @@
                         </section>
 
                         <section class="result-section">
-                            <h3>Lista de tareas</h3>
-
-                            <div id="taskList" class="task-list"></div>
-
+                            <div class="section-row">
+                                <h3>Tareas</h3>
+                                <span id="progressPercent" class="progress-percent">0%</span>
+                            </div>
                             <div class="progress-track">
                                 <div id="progressBar" class="progress-bar"></div>
                             </div>
+                            <p id="progressText" class="progress-text">0 de 0 tareas completadas</p>
 
-                            <div class="progress-info">
-                                <span id="progressText">
-                                    0 tareas completadas
-                                </span>
-                                <span id="progressPercent">0%</span>
-                            </div>
+                            <ul id="taskList" class="task-list"></ul>
+
+                            <form id="addTaskForm" class="add-task">
+                                <label for="newTask" class="visually-hidden">Nueva tarea</label>
+                                <input id="newTask" type="text" maxlength="300"
+                                       placeholder="Agregar una tarea propia" autocomplete="off">
+                                <button class="button secondary small" type="submit">Agregar</button>
+                            </form>
                         </section>
 
                         <section class="result-section">
-                            <h3>Puntos por confirmar</h3>
-                            <ul id="warnings" class="warning"></ul>
+                            <h3>Puntos por confirmar con tu profesor</h3>
+                            <ul id="warnings" class="warning-list"></ul>
                         </section>
-                    </div>
+                    </article>
 
-                    <p id="statusMessage" class="status-message" role="status" hidden></p>
+                    <p id="statusMessage" class="status-message" role="alert" hidden></p>
                 </section>
 
             </div>
 
-            <section class="card history-card" id="historial">
-                <div class="card-heading">
+            <section class="panel history" id="historial" aria-labelledby="historyTitle">
+                <div class="history-header">
                     <div>
-                        <h2>3. Historial</h2>
-                        <p>Tus análisis guardados. Ábrelos para seguir marcando tareas.</p>
+                        <h2 id="historyTitle">Historial</h2>
+                        <p class="muted">Abre un análisis para seguir marcando tareas.</p>
                     </div>
-                    <span class="label">GUARDADO</span>
+                    <div class="search">
+                        <label for="historySearch" class="visually-hidden">Buscar en el historial</label>
+                        <input id="historySearch" type="search" placeholder="Buscar por objetivo">
+                    </div>
                 </div>
 
-                <p id="historyEmpty" class="empty-state">Aún no tienes análisis guardados.</p>
+                <p id="historyEmpty" class="muted history-empty">
+                    Aún no tienes análisis guardados. El primero aparecerá aquí.
+                </p>
                 <ul id="historyList" class="history-list"></ul>
             </section>
 
-            <footer class="footer">
-                ClariCopilot · Proyecto académico de Ingeniería
-                en Sistemas Computacionales
-            </footer>
+            <section class="panel about" id="acerca" aria-labelledby="aboutTitle">
+                <h2 id="aboutTitle">Acerca del proyecto</h2>
+                <p>
+                    ClariCopilot es un proyecto académico de la carrera de Ingeniería
+                    en Sistemas Computacionales del Instituto Tecnológico de Tijuana
+                    (Tecnológico Nacional de México). Ayuda a estudiantes a convertir
+                    instrucciones confusas en un plan claro y a dar seguimiento a su avance.
+                </p>
+                <h3>Equipo</h3>
+                <ul class="team">
+                    <li><strong>Estephania Esqueda Cárdenas</strong><span>22211557</span></li>
+                    <li><strong>Kevin Uriarte Parra</strong><span>22211668</span></li>
+                    <li><strong>Yahir Antonio Velázquez Guevara</strong><span>21212061</span></li>
+                </ul>
+                <p class="muted small-print">
+                    Construido con Python, Flask, SQLite, HTML, CSS y JavaScript.
+                    Análisis con la API de Claude (Anthropic) y un motor de reglas como respaldo.
+                </p>
+            </section>
 
         </main>
     </div>
+
+    <!-- Mi cuenta -->
+    <dialog id="accountDialog" class="dialog" aria-labelledby="accountTitle">
+        <div class="dialog-header">
+            <h2 id="accountTitle">Mi cuenta</h2>
+            <button class="icon-button" type="button" data-close aria-label="Cerrar">×</button>
+        </div>
+
+        <form id="passwordForm" class="dialog-form">
+            <h3>Cambiar contraseña</h3>
+            <div class="field">
+                <label for="currentPassword">Contraseña actual</label>
+                <input id="currentPassword" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="field">
+                <label for="newPassword">Nueva contraseña</label>
+                <input id="newPassword" type="password" autocomplete="new-password"
+                       required minlength="8" maxlength="128" aria-describedby="newPasswordHint">
+                <small id="newPasswordHint" class="help-text">Mínimo 8 caracteres, con letras y números.</small>
+            </div>
+            <p id="passwordError" class="form-error" role="alert" hidden></p>
+            <button class="button primary" type="submit">Guardar contraseña</button>
+        </form>
+
+        <form id="deleteAccountForm" class="dialog-form danger-zone">
+            <h3>Eliminar cuenta</h3>
+            <p class="muted">
+                Se borran tu cuenta y todos tus análisis. Esta acción no se puede deshacer.
+            </p>
+            <div class="field">
+                <label for="deletePassword">Escribe tu contraseña para confirmar</label>
+                <input id="deletePassword" type="password" autocomplete="current-password" required>
+            </div>
+            <p id="deleteError" class="form-error" role="alert" hidden></p>
+            <button class="button danger" type="submit">Eliminar mi cuenta</button>
+        </form>
+    </dialog>
+
+    <!-- Confirmación genérica -->
+    <dialog id="confirmDialog" class="dialog small" aria-labelledby="confirmTitle">
+        <h2 id="confirmTitle">¿Eliminar?</h2>
+        <p id="confirmText" class="muted"></p>
+        <div class="dialog-actions">
+            <button id="confirmCancel" class="button ghost" type="button">Cancelar</button>
+            <button id="confirmAccept" class="button danger" type="button">Eliminar</button>
+        </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
