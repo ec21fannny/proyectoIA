@@ -54,6 +54,27 @@ def find_user_by_id(user_id):
     ).fetchone()
 
 
+def check_user_password(user_id, password, check_hash):
+    row = get_db().execute(
+        "SELECT password_hash FROM usuarios WHERE id = ?", (user_id,)
+    ).fetchone()
+    return row is not None and check_hash(row["password_hash"], password)
+
+
+def update_password(user_id, password_hash):
+    db = get_db()
+    db.execute("UPDATE usuarios SET password_hash = ? WHERE id = ?", (password_hash, user_id))
+    db.commit()
+
+
+def delete_user(user_id):
+    """Borra la cuenta; sus análisis, requisitos, tareas y advertencias se
+    eliminan en cascada (ON DELETE CASCADE)."""
+    db = get_db()
+    db.execute("DELETE FROM usuarios WHERE id = ?", (user_id,))
+    db.commit()
+
+
 # ---------- Análisis ----------
 
 def save_analysis(user_id, instructions, result):
@@ -157,6 +178,39 @@ def set_task_completed(user_id, task_id, completed):
           AND analisis_id IN (SELECT id FROM analisis WHERE usuario_id = ?)
         """,
         (1 if completed else 0, task_id, user_id),
+    )
+    db.commit()
+    return cursor.rowcount > 0
+
+
+def add_task(user_id, analysis_id, descripcion):
+    """Agrega una tarea propia al final de un análisis del usuario."""
+    db = get_db()
+    owner = db.execute(
+        "SELECT 1 FROM analisis WHERE id = ? AND usuario_id = ?",
+        (analysis_id, user_id),
+    ).fetchone()
+    if owner is None:
+        return None
+    cursor = db.execute(
+        "INSERT INTO tareas (analisis_id, descripcion, orden) "
+        "VALUES (?, ?, (SELECT COALESCE(MAX(orden), -1) + 1 FROM tareas WHERE analisis_id = ?))",
+        (analysis_id, descripcion, analysis_id),
+    )
+    db.commit()
+    return {"id": cursor.lastrowid, "descripcion": descripcion, "completada": False}
+
+
+def delete_task(user_id, task_id):
+    """Elimina una tarea; solo si pertenece a un análisis del usuario."""
+    db = get_db()
+    cursor = db.execute(
+        """
+        DELETE FROM tareas
+        WHERE id = ?
+          AND analisis_id IN (SELECT id FROM analisis WHERE usuario_id = ?)
+        """,
+        (task_id, user_id),
     )
     db.commit()
     return cursor.rowcount > 0
